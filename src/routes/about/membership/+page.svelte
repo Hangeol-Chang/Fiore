@@ -3,7 +3,13 @@
     import MembershipHero from "@/components/about/MembershipHero.svelte";
     import Button from "$lib/components/ui/Button.svelte";
     import ResponsiveImage from "$lib/components/ui/ResponsiveImage.svelte";
+    import PointerWave from "$lib/components/ui/PointerWave.svelte";
+    import SponsorInquiryDialog from "$lib/components/about/SponsorInquiryDialog.svelte";
     import closingPhoto from "$lib/assets/images/about/membership_wallpaper.webp";
+    import leaflet from "$lib/assets/images/about/sponsorship_leaflet.webp";
+    import bookSponsors from "$lib/assets/images/about/sponsorship_program_book_sponsors.webp";
+    import bookAds from "$lib/assets/images/about/sponsorship_program_book_ads.webp";
+    import adScreen from "$lib/assets/images/about/sponsorship_ad_screen.webp";
 
     const benefits = [
         ['Fiore Art & Ent. 기획 공연 초대권 (1인 2매)', '2회 지급', '5회 지급'],
@@ -15,6 +21,7 @@
 
     // Smooth scrolling starts only after SvelteKit has done its own scroll into this page
     let ready = $state(false);
+    let inquiry;
     afterNavigate(() => { ready = true; });
 </script>
 
@@ -26,10 +33,11 @@
     <MembershipHero canClick={false}/>
 
     <div class="body">
-        <h1>2027 Sponsorship & Membership</h1>
+        <h1>2027<br />Sponsorship & Membership</h1>
 
         <div class="overview">
             <div class="summary">
+                <PointerWave />
                 <h2><a href="#sponsorship">01 Sponsorship</a></h2>
                 <p>연주회 별 Fiore Art & Ent. 및 연주자 공식 후원사<br />후원 종류와 금액에 따른 광고물 등 기재</p>
                 <div class="stat">
@@ -38,6 +46,7 @@
                 </div>
             </div>
             <div class="summary">
+                <PointerWave />
                 <h2><a href="#membership">02 Membership</a></h2>
                 <p>Fiore Art & Ent. 개인 멤버십<br />멤버십 등급에 따른 혜택 제공</p>
                 <div class="stat">
@@ -62,14 +71,7 @@
                         <li>후원 연주회 리플랫 후면 후원사 이름 기재 / 대표자 1명 초대권 2장 지급</li>
                     </ul>
                     <figure>
-                        <div class="sheet leaflet" role="img" aria-label="3단 리플렛 후면 도식: 가운데 칸에 Artist Sponsor 제목과 후원사 이름 칸 5개">
-                            <div></div>
-                            <div class="panel">
-                                <span>Artist Sponsor</span>
-                                {#each { length: 5 } as _}<i></i>{/each}
-                            </div>
-                            <div></div>
-                        </div>
+                        <ResponsiveImage src={leaflet} width={1440} height={1024} sizes="(max-width: 768px) 100vw, 720px" alt="리플렛 후면 예시: Sponsor 제목 아래 후원사 이름 칸" class="mock" />
                         <figcaption>가로 배너 사이즈 : 가로 폭 300 px / 세로 자율</figcaption>
                     </figure>
                 </li>
@@ -81,16 +83,8 @@
                     </ul>
                     <figure>
                         <div class="books">
-                            <div class="sheet book" role="img" aria-label="프로그램 북 도식: 왼쪽은 소개면, 오른쪽은 후원사 명단 칸">
-                                <div class="intro"></div>
-                                <div class="panel">
-                                    {#each { length: 8 } as _}<i></i>{/each}
-                                </div>
-                            </div>
-                            <div class="sheet book" role="img" aria-label="프로그램 북 도식: 두 면에 각각 광고 기재">
-                                <div class="ad"><span>광고 기재</span></div>
-                                <div class="ad"><span>광고 기재</span></div>
-                            </div>
+                            <ResponsiveImage src={bookSponsors} width={1440} height={1026} sizes="(max-width: 768px) 100vw, 354px" alt="프로그램 북 예시: Series Sponsor 명단 칸" class="mock" />
+                            <ResponsiveImage src={bookAds} width={960} height={684} sizes="(max-width: 768px) 100vw, 354px" alt="프로그램 북 예시: 두 면의 광고 지면" class="mock" />
                         </div>
                         <figcaption>가로 배너 사이즈 : 가로 폭 630 px / 세로 자율<br />시리즈 콘서트 후원 시 연주회별 리플렛 스폰서 로고 자동 기재</figcaption>
                     </figure>
@@ -101,12 +95,8 @@
                         <li>시리즈 공연 별 후원 모집</li>
                         <li>공연 시 공연 시작 전 상영 영상에 광고 영상 (1–3분) 삽입되어 상영</li>
                     </ul>
-                    <figure>
-                        <div class="stand" role="img" aria-label="스탠드 화면 도식: 1920 X 1080 p (FHD) 광고 영상 1-3분">
-                            <div class="screen"><span>1920 X 1080 p (FHD)<br />광고 영상 1-3분</span></div>
-                            <div class="pole"></div>
-                            <div class="base"></div>
-                        </div>
+                    <figure class="beside">
+                        <ResponsiveImage src={adScreen} width={640} height={800} sizes="320px" alt="스탠드 화면 예시: 1920 X 1080 p (FHD) 광고 영상 1-3분" class="mock" />
                         <figcaption>외부 공연 진행 시 스크린 상영을 통해 상영 진행<br />광고 후원 시 프로그램북 후원 List 자동 기재</figcaption>
                     </figure>
                 </li>
@@ -120,7 +110,8 @@
 
             <div class="join">
                 <p>후원 문의 : <a class="mail" href="mailto:fioreartnent@gmail.com">fioreartnent@gmail.com</a></p>
-                <Button>스폰서 가입하기</Button>
+                <Button onclick={() => inquiry.open()}>문의하기</Button>
+                <SponsorInquiryDialog bind:this={inquiry} />
             </div>
         </section>
 
@@ -150,7 +141,7 @@
             </table>
 
             <div class="join">
-                <Button>멤버십 가입하기</Button>
+                <Button href="https://forms.gle/ZYteHkzhoC23wp6SA">멤버십 가입하기</Button>
             </div>
         </section>
     </div>
@@ -186,6 +177,7 @@
     h1 {
         font-size: clamp(32px, 6vw, 56px);
         font-weight: 100;
+        letter-spacing: 0.08em;
         text-align: center;
     }
     h2 { font-size: 32px; }
@@ -216,16 +208,17 @@
         display: flex;
         flex-direction: column;
         gap: var(--space-4);
-        padding: 0 var(--space-3);
+        padding: var(--space-3);
         text-align: center;
+        /* keeps PointerWave behind the text but above the page */
+        position: relative;
+        isolation: isolate;
 
         & + .summary {
             border-left: 1px solid var(--color-border);
         }
 
         @media (--tablet) {
-            padding: 0;
-
             & + .summary {
                 border-left: 0;
                 border-top: 1px solid var(--color-border);
@@ -275,126 +268,58 @@
             padding-left: var(--space-4);
 
             li {
-                list-style: disc;
+                list-style: '- ';
             }
         }
     }
 
     figure {
-        max-width: 720px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        /* one height for every example image; 63vw keeps the widest (about 1.41:1) inside a phone */
+        --mock-height: min(360px, 63vw);
     }
     figcaption {
         margin-top: var(--space-2);
-    }
-
-    .sheet {
-        display: grid;
-        padding: 2%;
-        background: var(--color-green-700);
-        border-radius: var(--radius);
-        color: var(--color-on-primary);
         text-align: center;
-
-        > * {
-            min-width: 0;
-            min-height: 0;
-        }
-        > * + * {
-            border-left: 2px dashed var(--color-green-300);
-        }
-
-        span {
-            font-size: clamp(11px, 3vw, 16px);
-        }
-
-        i {
-            width: 70%;
-            background: var(--color-surface);
-        }
     }
 
-    .panel {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+    /* caption next to the image; wraps below it when the screen is too narrow */
+    .beside {
+        flex-flow: row wrap;
+        /* the caption's last line sits on the image's bottom edge */
+        align-items: last baseline;
         justify-content: center;
-        gap: 5%;
+        gap: var(--space-2) var(--space-5);
+
+        figcaption {
+            margin-top: 0;
+            text-align: left;
+        }
     }
 
-    .leaflet {
-        grid-template-columns: repeat(3, 1fr);
-        aspect-ratio: 16 / 9;
-        max-width: 560px;
-
-        i { height: 9%; }
+    figure :global(.mock) {
+        display: block;
+        width: auto;
+        height: var(--mock-height);
+        /* the leaflet's white poster panel would otherwise blend into the page */
+        border: 1px solid var(--color-green-200);
+        border-radius: var(--radius);
     }
 
     .books {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: var(--space-3);
-
-        @media (--tablet) {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    .book {
-        grid-template-columns: 1fr 1fr;
-        aspect-ratio: 5 / 3;
-
-        .panel i {
-            width: 90%;
-            height: 6%;
-        }
-    }
-
-    .intro {
-        background: var(--color-green-400);
-    }
-
-    .ad {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 4%;
-        background: var(--color-surface);
-        color: var(--color-on-surface);
-    }
-
-    .stand {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        max-width: 320px;
-        text-align: center;
-    }
-    .screen {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        border: 2px solid var(--color-green-700);
-        border-radius: var(--radius);
-    }
-    .pole {
-        width: 3%;
-        height: 100px;
-        background: var(--color-green-700);
-    }
-    .base {
-        width: 30%;
-        height: 10px;
-        background: var(--color-green-700);
-        border-radius: var(--radius);
     }
 
     .join {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-end;
         gap: var(--space-3) var(--space-5);
         margin-top: var(--space-5);
         /* the button labels would otherwise inherit the global div size, 12px on phones */

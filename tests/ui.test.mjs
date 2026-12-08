@@ -150,13 +150,13 @@ test('후원·멤버십 페이지: PRD의 금액·횟수·인원·규격·문의
 	]) assert.ok(src.includes(s), s);
 });
 
-test('후원·멤버십 페이지: 영역 이동, 미연결 가입 버튼, 1열 전환', () => {
+test('후원·멤버십 페이지: 영역 이동, 문의·가입 버튼, 1열 전환', () => {
 	const src = readFileSync(new URL('../src/routes/about/membership/+page.svelte', import.meta.url), 'utf8');
 	for (const id of ['sponsorship', 'membership']) {
 		assert.ok(src.includes(`href="#${id}"`) && src.includes(`<section id="${id}"`), id);
 	}
 	assert.match(src, /prefers-reduced-motion: no-preference[\s\S]*scroll-behavior: smooth/);
-	// href·onclick이 없어야 눌러도 이동하지 않는다
-	assert.deepEqual(src.match(/<Button[^>]*>/g), ['<Button>', '<Button>']);
+	assert.ok(src.includes('<Button onclick={() => inquiry.open()}>문의하기</Button>'));
+	assert.ok(src.includes('<Button href="https://forms.gle/ZYteHkzhoC23wp6SA">멤버십 가입하기</Button>'));
 	assert.match(src, /\.overview \{[^}]*@media \(--tablet\) \{\s*grid-template-columns: 1fr;/);
 });

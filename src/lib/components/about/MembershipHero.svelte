@@ -64,7 +64,8 @@
         .content {
             z-index: 3;
             position: absolute;
-            top: 100px;
+            top: 50%;
+            transform: translateY(-50%);
             p {
                 color: var(--color-on-primary);
             }
