@@ -22,7 +22,7 @@
             href: '/about',
             subItems: [
                 { name: 'about', href: '/about' },
-                { name: 'membership', href: '/about/membership' },
+                { name: 'sponsorship & membership', href: '/about/membership' },
                 { name: 'notice', href: '/about/notice' },
             ]
         },
@@ -436,6 +436,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+        text-align: center;
 
         color: var(--color-on-primary);
         font-size: 1rem;

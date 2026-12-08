@@ -140,3 +140,23 @@ test('ResponsiveImage: width를 모르면 원본은 srcset에서 빠지고 src�
 	assert.match(out, /srcset="t\.jpg 240w, m\.jpg 600w"/);
 	assert.doesNotMatch(out, /o\.jpg \d+w/);
 });
+
+test('후원·멤버십 페이지: PRD의 금액·횟수·인원·규격·문의 메일이 그대로 있다', () => {
+	const src = readFileSync(new URL('../src/routes/about/membership/+page.svelte', import.meta.url), 'utf8');
+	for (const s of [
+		'약 1200 명', '약 1800–2000명', '1,192명', '약 150만원', '1달 전', '대표자 1명 초대권 2장',
+		'가로 폭 300 px', '가로 폭 630 px', '1920 X 1080 p (FHD)', '1-3분', '상위 5개',
+		'1인 2매', "'2회 지급', '5회 지급'", "'100,000원', '300,000원'", 'href="mailto:fioreartnent@gmail.com"'
+	]) assert.ok(src.includes(s), s);
+});
+
+test('후원·멤버십 페이지: 영역 이동, 미연결 가입 버튼, 1열 전환', () => {
+	const src = readFileSync(new URL('../src/routes/about/membership/+page.svelte', import.meta.url), 'utf8');
+	for (const id of ['sponsorship', 'membership']) {
+		assert.ok(src.includes(`href="#${id}"`) && src.includes(`<section id="${id}"`), id);
+	}
+	assert.match(src, /prefers-reduced-motion: no-preference[\s\S]*scroll-behavior: smooth/);
+	// href·onclick이 없어야 눌러도 이동하지 않는다
+	assert.deepEqual(src.match(/<Button[^>]*>/g), ['<Button>', '<Button>']);
+	assert.match(src, /\.overview \{[^}]*@media \(--tablet\) \{\s*grid-template-columns: 1fr;/);
+});
