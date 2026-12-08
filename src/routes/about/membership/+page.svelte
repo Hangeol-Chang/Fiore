@@ -3,6 +3,7 @@
     import MembershipHero from "@/components/about/MembershipHero.svelte";
     import Button from "$lib/components/ui/Button.svelte";
     import ResponsiveImage from "$lib/components/ui/ResponsiveImage.svelte";
+    import LogoDivider from "$lib/components/ui/LogoDivider.svelte";
     import PointerWave from "$lib/components/ui/PointerWave.svelte";
     import SponsorInquiryDialog from "$lib/components/about/SponsorInquiryDialog.svelte";
     import closingPhoto from "$lib/assets/images/about/membership_wallpaper.webp";
@@ -45,6 +46,7 @@
                     <p>2026 약 1200 명<br />2027 예상 관객 약 1800–2000명</p>
                 </div>
             </div>
+            <LogoDivider />
             <div class="summary">
                 <PointerWave />
                 <h2><a href="#membership">02 Membership</a></h2>
@@ -55,6 +57,8 @@
                 </div>
             </div>
         </div>
+
+        <LogoDivider />
 
         <section id="sponsorship" aria-labelledby="sponsorship-title">
             <h2 id="sponsorship-title">01 Sponsorship</h2>
@@ -109,11 +113,12 @@
             </ol>
 
             <div class="join">
-                <p>후원 문의 : <a class="mail" href="mailto:fioreartnent@gmail.com">fioreartnent@gmail.com</a></p>
                 <Button onclick={() => inquiry.open()}>문의하기</Button>
                 <SponsorInquiryDialog bind:this={inquiry} />
             </div>
         </section>
+
+        <LogoDivider />
 
         <section id="membership" aria-labelledby="membership-title">
             <h2 id="membership-title">02 Membership</h2>
@@ -121,24 +126,27 @@
             <p>2026년 한 해 동안 피오레 멤버십 회원분들께 제공된 공연 할인 및 초대권 혜택은 총 약 150만원 상당의 혜택이 제공되었습니다.</p>
             <p>여러분의 후원은 아티스트가 더 많은 무대에 설 수 있는 힘이 되고, 피오레는 그 감사한 마음을 다양한 혜택으로 돌려드리고자 합니다.</p>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th scope="col">혜택</th>
-                        <th scope="col">Silver</th>
-                        <th scope="col">Gold</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {#each benefits as [name, silver, gold]}
+            <div class="tiers">
+                <table>
+                    <thead>
                         <tr>
-                            <th scope="row">{name}</th>
-                            <td data-tier="Silver">{silver}</td>
-                            <td data-tier="Gold">{gold}</td>
+                            <th scope="col">혜택</th>
+                            <th scope="col">Silver</th>
+                            <th scope="col">Gold</th>
                         </tr>
-                    {/each}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {#each benefits as [name, silver, gold]}
+                            <tr>
+                                <th scope="row">{name}</th>
+                                <td data-tier="Silver">{silver}</td>
+                                <td data-tier="Gold">{gold}</td>
+                            </tr>
+                        {/each}
+                    </tbody>
+                </table>
+                {#each { length: 3 } as _}<div class="column"><PointerWave /></div>{/each}
+            </div>
 
             <div class="join">
                 <Button href="https://forms.gle/ZYteHkzhoC23wp6SA">멤버십 가입하기</Button>
@@ -214,17 +222,28 @@
         position: relative;
         isolation: isolate;
 
-        & + .summary {
+        & ~ .summary {
             border-left: 1px solid var(--color-border);
         }
 
         @media (--tablet) {
-            & + .summary {
+            & ~ .summary {
                 border-left: 0;
-                border-top: 1px solid var(--color-border);
-                padding-top: var(--space-6);
             }
         }
+    }
+
+    /* LogoDivider replaces the plain lines; the overview one is only for the stacked layout */
+    .overview > :global(.divider) {
+        display: none;
+        margin-top: 0;
+
+        @media (--tablet) {
+            display: flex;
+        }
+    }
+    .body > :global(.divider) {
+        margin-top: var(--space-6);
     }
 
     .stat {
@@ -242,10 +261,8 @@
         flex-direction: column;
         gap: var(--space-3);
         margin-top: var(--space-6);
-        padding-top: var(--space-6);
-        border-top: 1px solid var(--color-border);
-        /* clears the 60px fixed header and its progress bar */
-        scroll-margin-top: 62px;
+        /* clears the 60px fixed header and its progress bar, with room above the heading */
+        scroll-margin-top: calc(62px + var(--space-5));
     }
 
     section > h3 {
@@ -297,6 +314,10 @@
             margin-top: 0;
             text-align: left;
         }
+
+        :global(.mock) {
+            border: 0;
+        }
     }
 
     figure :global(.mock) {
@@ -325,20 +346,50 @@
         /* the button labels would otherwise inherit the global div size, 12px on phones */
         font-size: 16px;
     }
-    .mail {
-        text-decoration: underline;
-        overflow-wrap: anywhere;
+    /* direct children only, so the inquiry dialog buttons keep their size */
+    .join > :global(.btn) {
+        padding: 12px 36px;
     }
 
+    .tiers {
+        position: relative;
+        margin-top: var(--space-4);
+    }
+    /* one layer per table column; multiply keeps the text under the wave readable */
+    .column {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 50%;
+        mix-blend-mode: multiply;
+
+        & ~ .column {
+            left: 50%;
+            width: 25%;
+        }
+        & ~ .column ~ .column {
+            left: 75%;
+        }
+
+        /* the table stacks into rows here, so there are no columns */
+        @media (--tablet) {
+            display: none;
+        }
+    }
     table {
         width: 100%;
-        margin-top: var(--space-4);
+        /* fixed widths so that the .column layers line up */
+        table-layout: fixed;
         border-collapse: collapse;
         text-align: center;
     }
     th, td {
         padding: var(--space-3);
         border-bottom: 1px solid var(--color-green-200);
+    }
+    thead th:first-child {
+        width: 50%;
     }
     thead th {
         font-size: 24px;

@@ -32,7 +32,7 @@
             result = { kind: 'success', message: '문의가 전송되었습니다.' };
         } catch {
             // 입력값은 남겨 두어 다시 보낼 수 있게 한다
-            result = { kind: 'error', message: '전송하지 못했습니다. 잠시 후 다시 시도하거나 메일로 문의해 주세요.' };
+            result = { kind: 'error', message: '전송하지 못했습니다. 잠시 후 다시 시도하거나 fioreartnent@gmail.com 으로 문의해 주세요.' };
         } finally {
             sending = false;
         }
