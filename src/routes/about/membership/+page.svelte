@@ -6,7 +6,6 @@
     import LogoDivider from "$lib/components/ui/LogoDivider.svelte";
     import PointerWave from "$lib/components/ui/PointerWave.svelte";
     import SponsorInquiryDialog from "$lib/components/about/SponsorInquiryDialog.svelte";
-    import closingPhoto from "$lib/assets/images/about/membership_wallpaper.webp";
     import leaflet from "$lib/assets/images/about/sponsorship_leaflet.webp";
     import bookSponsors from "$lib/assets/images/about/sponsorship_program_book_sponsors.webp";
     import bookAds from "$lib/assets/images/about/sponsorship_program_book_ads.webp";
@@ -110,6 +109,14 @@
                         <li>전체 후원사 중 상위 5개 업체 및 기업 (또는 개인) 시리즈 연주회 포스터 제작 시 공식 후원사 기재</li>
                     </ul>
                 </li>
+                <li>
+                    <h4>5. 연주회 준비를 위한 물품 지원 / 연주자 공간 지원</h4>
+                    <ul>
+                        <li>Option I. 관객 증정품</li>
+                        <li>Option II. 연주자 물품 / 공간 지원</li>
+                        <li>스폰 규모에 따라 리플렛 후원자 또는 프로그램북 스폰 리스트 등재</li>
+                    </ul>
+                </li>
             </ol>
 
             <div class="join">
@@ -154,10 +161,7 @@
         </section>
     </div>
 
-    <div class="closing">
-        <ResponsiveImage src={closingPhoto} sizes="100vw" alt="" class="closing-image" />
-        <p>2027년을 함께 해주실 분들과 함께 Fiore Art & Ent. 의 기획 공연 무대에 오르는 연주자들의 음악이 피어나는 순간이 만들어질 수 있기를 바랍니다.</p>
-    </div>
+    <p class="closing">2027년을 함께 해주실 분들과 함께<br />Fiore Art & Ent. 의 무대에 오르는 연주자들의<br />음악이 피어나는 순간이 만들어질 수 있기를 바랍니다.</p>
 </div>
 
 <style lang="scss">
@@ -430,27 +434,8 @@
     }
 
     .closing {
-        display: grid;
-
-        :global(.closing-image) {
-            grid-area: 1 / 1;
-            width: 100%;
-            height: 480px;
-            object-fit: cover;
-        }
-
-        p {
-            grid-area: 1 / 1;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: var(--space-6) max(var(--space-4), calc((100% - 720px) / 2));
-            /* 60% black keeps white text above 4.5:1 even over a white photo */
-            background: color-mix(in srgb, var(--color-on-surface) 60%, transparent);
-            color: var(--color-on-primary);
-            font-size: 18px;
-            text-align: center;
-        }
+        padding: var(--space-6) var(--space-4);
+        font-size: 18px;
+        text-align: center;
     }
 </style>
