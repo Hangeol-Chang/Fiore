@@ -2,6 +2,7 @@
     import StatusMessage from '$lib/components/ui/StatusMessage.svelte';
     import { PIANOLIFE_BACKEND_URL } from "$env/static/public";
     import ArtistCard from "@/components/artists/ArtistCard.svelte";
+    import { reveal } from "$lib/actions/reveal.js";
     import NavSection from "@/components/common/NavSection.svelte";
     import artistBg from "@/assets/images/background/artist_bg.webp";
 
@@ -80,7 +81,8 @@
                 <StatusMessage kind="empty" message="등록된 아티스트가 없습니다." />
             {:else}
                 {#each artists as artist (artist.id)}
-                    <ArtistCard {artist} />
+                    <!-- -10%: 30%면 마지막 줄 카드가 페이지 끝에서 선을 못 넘어 안 보일 수 있음 -->
+                    <div use:reveal={'0px 0px -10% 0px'}><ArtistCard {artist} /></div>
                 {/each}
             {/if}
         </div>

@@ -1,5 +1,6 @@
 <script>
     import { afterNavigate } from "$app/navigation";
+    import { reveal } from "$lib/actions/reveal.js";
     import MembershipHero from "@/components/about/MembershipHero.svelte";
     import Button from "$lib/components/ui/Button.svelte";
     import ResponsiveImage from "$lib/components/ui/ResponsiveImage.svelte";
@@ -59,7 +60,7 @@
 
         <LogoDivider />
 
-        <section id="sponsorship" aria-labelledby="sponsorship-title">
+        <section use:reveal id="sponsorship" aria-labelledby="sponsorship-title">
             <h2 id="sponsorship-title">01 Sponsorship</h2>
             <p>피오레아트앤엔터는 2026년 3월 21일 피오레움 개관식 이후 2026년 11월까지 총 1,192명의 관객을 유치하며 다양한 아티스트들과 함께 무대를 만들어왔습니다.</p>
             <p>다가오는 2027년에는 더욱 다채로운 콘서트 시리즈와 새로운 아티스트들의 무대를 선보이고자 합니다.</p>
@@ -127,7 +128,7 @@
 
         <LogoDivider />
 
-        <section id="membership" aria-labelledby="membership-title">
+        <section use:reveal id="membership" aria-labelledby="membership-title">
             <h2 id="membership-title">02 Membership</h2>
             <p>Fiore 는 멤버십 회원 여러분의 소중한 후원에 감사하는 마음을 담아, 다양한 공연 관람 혜택과 특별한 예우를 제공하고 있습니다.</p>
             <p>2026년 한 해 동안 피오레 멤버십 회원분들께 제공된 공연 할인 및 초대권 혜택은 총 약 150만원 상당의 혜택이 제공되었습니다.</p>

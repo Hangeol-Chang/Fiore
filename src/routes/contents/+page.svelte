@@ -1,6 +1,7 @@
 <script>
     import ResponsiveImage from '$lib/components/ui/ResponsiveImage.svelte';
     import NavSection from "@/components/common/NavSection.svelte";
+    import { reveal } from "$lib/actions/reveal.js";
     import interviewImage from '$lib/assets/images/background/amatuer_meet_thumbnail.webp';
     import podcastImage from '$lib/assets/images/background/podcast_wallpaper.webp';
 
@@ -61,23 +62,26 @@
                 <p class="empty-message">영상을 불러오는 중입니다...</p>
             {:else}
                 {#each videos as video (video.id)}
-                    <a
-                        class="video-card"
-                        href="https://www.youtube.com/watch?v={video.id}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <div class="thumbnail">
-                            <ResponsiveImage src={video.thumbnail} sizes="(max-width: 768px) 100vw, 33vw" alt={video.title} />
-                            <div class="play-icon">▶</div>
-                        </div>
+                    <!-- 감싸는 div: reveal의 inline opacity가 카드 hover opacity를 덮지 않게 -->
+                    <div use:reveal={'0px 0px -10% 0px'}>
+                        <a
+                            class="video-card"
+                            href="https://www.youtube.com/watch?v={video.id}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <div class="thumbnail">
+                                <ResponsiveImage src={video.thumbnail} sizes="(max-width: 768px) 100vw, 33vw" alt={video.title} />
+                                <div class="play-icon">▶</div>
+                            </div>
 
-                        <h5 class="video-title">{video.title}</h5>
-                        {#if video.description}
-                            <p class="video-desc">{
-                                video.description.slice(0, 40)}{video.description.length > 40 ? '…' : ''}</p>
-                        {/if}
-                    </a>
+                            <h5 class="video-title">{video.title}</h5>
+                            {#if video.description}
+                                <p class="video-desc">{
+                                    video.description.slice(0, 40)}{video.description.length > 40 ? '…' : ''}</p>
+                            {/if}
+                        </a>
+                    </div>
                 {/each}
             {/if}
         </div>

@@ -8,6 +8,7 @@
     import PrevConcertCard from "@/components/concerts/PrevConcertCard.svelte";
     import ConcertCard from "@/components/concerts/ConcertCard.svelte";
     import NavSection from "@/components/common/NavSection.svelte";
+    import { reveal } from "$lib/actions/reveal.js";
 
     const API = PIANOLIFE_BACKEND_URL || "http://localhost:8000";
 
@@ -262,7 +263,7 @@
                 <StatusMessage kind="empty" message="예정된 공연이 없습니다." />
             {:else}
                 {#each upcomingConcerts as concert (concert.id)}
-                    <ConcertCard {concert} />
+                    <div use:reveal={'0px 0px -10% 0px'}><ConcertCard {concert} /></div>
                 {/each}
             {/if}
         </div>
