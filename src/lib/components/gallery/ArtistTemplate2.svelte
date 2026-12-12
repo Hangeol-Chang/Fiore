@@ -1,5 +1,6 @@
 <!-- Template 2: Text + thumbnail column left, large main image right -->
 <script>
+    import ResponsiveImage from '$lib/components/ui/ResponsiveImage.svelte';
     let { item, reversed = false } = $props();
 </script>
 
@@ -19,7 +20,7 @@
                 {#each item.thumbnails.slice(0, 3) as thumb}
                     <div class="thumb-item">
                         {#if thumb}
-                            <img src={thumb} alt="" />
+                            <ResponsiveImage src={thumb} sizes="160px" alt="" />
                         {:else}
                             <div class="placeholder"></div>
                         {/if}
@@ -31,7 +32,7 @@
         <!-- Right: large main image -->
         <div class="main-image">
             {#if item.mainImage}
-                <img src={item.mainImage} alt={item.title} loading="lazy" />
+                <ResponsiveImage src={item.mainImage} {...item.mainVariants} sizes="(max-width: 768px) 60vw, 500px" alt={item.title} />
             {:else}
                 <div class="placeholder"></div>
             {/if}
@@ -73,7 +74,7 @@
 
     .text-block {
         padding: 1.5rem;
-        background: #f5f5f5;
+        background: var(--color-green-100);
         flex: 0 0 auto;
 
         .label {
@@ -81,15 +82,15 @@
             font-size: 0.7rem;
             letter-spacing: 0.3em;
             text-transform: uppercase;
-            color: #bbb;
+            color: var(--color-green-600);
             margin-bottom: 0.6rem;
         }
 
         .name {
-            font-family: 'GounBatang', serif;
+            font-family: Pretendard, sans-serif;
             font-size: clamp(1.4rem, 2.5vw, 2rem);
             font-weight: 300;
-            color: #111;
+            color: var(--color-on-surface);
             margin: 0 0 0.4rem;
             line-height: 1.3;
         }
@@ -97,7 +98,7 @@
         .sub {
             display: block;
             font-size: 0.9rem;
-            color: #999;
+            color: var(--color-green-700);
             margin-bottom: 1.5rem;
         }
 
@@ -119,14 +120,14 @@
         flex: 1;
         min-height: 0;
         overflow: hidden;
-        background: #e0e0e0;
+        background: var(--color-green-100);
 
         @media (max-width: 600px) {
             flex: 0 0 calc(33.33% - 6px);
             aspect-ratio: 1;
         }
 
-        img {
+        :global(img) {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -140,7 +141,7 @@
     .main-image {
         flex: 1;
         overflow: hidden;
-        background: #e0e0e0;
+        background: var(--color-green-100);
         aspect-ratio: 2 / 3;
 
         @media (max-width: 600px) {
@@ -148,7 +149,7 @@
             flex: unset;
         }
 
-        img {
+        :global(img) {
             width: 100%;
             height: 100%;
             object-fit: cover;

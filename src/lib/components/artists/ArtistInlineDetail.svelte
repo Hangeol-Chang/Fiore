@@ -1,4 +1,5 @@
 <script>
+	import ResponsiveImage from '$lib/components/ui/ResponsiveImage.svelte';
 	let { artist } = $props();
 
 	const careerItems = $derived.by(() => {
@@ -31,7 +32,7 @@
 	<div class="inline-header">
 		{#if displayImage}
 			<div class="inline-image-wrap">
-				<img src={displayImage} alt={artist.name} class="inline-image" />
+				<ResponsiveImage src={artist.image_url} thumb={artist.thumb_url} mid={artist.mid_url} large={artist.large_url} width={artist.width} height={artist.height} sizes="(max-width: 768px) 100vw, 400px" alt={artist.name} class="inline-image" />
 			</div>
 		{/if}
 
@@ -112,9 +113,9 @@
 <style lang="scss">
 	/* globals.scss 의 h1~h6/p 전역 margin(clamp 들여쓰기) 차단 → 좌측 정렬 균일화 */
 	.inline-detail-wrap {
-		border: 1px solid rgba(255, 255, 255, 0.2);
+		border: 1px solid var(--color-green-200);
 		padding: 1.4rem;
-		color: rgba(255, 255, 255, 0.92);
+		color: var(--color-on-primary);
 
 		h1, h2, h3, h4, h5, h6, p {
 			margin-left: 0;
@@ -137,10 +138,10 @@
 		width: 100%;
 		aspect-ratio: 3/4;
 		overflow: hidden;
-		background: #111;
+		background: var(--color-on-surface);
 	}
 
-	.inline-image {
+	.inline-image-wrap :global(.inline-image) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
@@ -162,7 +163,7 @@
 		}
 
 		.inline-headline {
-			color: rgba(255, 255, 255, 0.8);
+			color: var(--color-on-primary);
 			font-size: 0.88rem;
 			line-height: 1.6;
 			white-space: pre-wrap;
@@ -211,14 +212,14 @@
 		.career-date {
 			font-size: 0.78rem;
 			line-height: 1.6;
-			color: rgba(255, 255, 255, 0.55);
+			color: var(--color-on-primary);
 			white-space: nowrap;
 		}
 
 		.career-content {
 			font-size: 0.88rem;
 			line-height: 1.6;
-			color: rgba(255, 255, 255, 0.92);
+			color: var(--color-on-primary);
 		}
 	}
 
@@ -243,7 +244,7 @@
 		p {
 			margin-top: 0.35rem;
 			font-size: 0.8rem;
-			color: rgba(255, 255, 255, 0.72);
+			color: var(--color-on-primary);
 		}
 	}
 
@@ -259,12 +260,12 @@
 			align-items: baseline;
 
 			span {
-				color: rgba(0, 0, 0, 0.55);
+				color: var(--color-green-700);
 				font-size: 0.78rem;
 			}
 
 			strong {
-				color: rgba(0, 0, 0, 0.88);
+				color: var(--color-on-surface);
 				font-size: 0.86rem;
 				font-weight: 400;
 			}

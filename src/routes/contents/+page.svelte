@@ -1,5 +1,7 @@
 <script>
+    import ResponsiveImage from '$lib/components/ui/ResponsiveImage.svelte';
     import NavSection from "@/components/common/NavSection.svelte";
+    import { reveal } from "$lib/actions/reveal.js";
     import interviewImage from '$lib/assets/images/background/amatuer_meet_thumbnail.webp';
     import podcastImage from '$lib/assets/images/background/podcast_wallpaper.webp';
 
@@ -41,14 +43,10 @@
 <div>
     <NavSection
         title="Contents"
-        image={subData[activeFilter].image}
+        bg
         {filters}
         {activeFilter}
         onFilter={(f) => { activeFilter = f; }}
-        gradientOverlay='linear-gradient(to bottom, rgba(0, 0, 0, 1.0) 20%, rgba(100, 100, 100, 0.3) 70%)'
-        heroTitle={subData[activeFilter].title}
-        heroSubtitle={subData[activeFilter].subtitle}
-        scrollAction={false}
     />
 
     <section class="contents-section">
@@ -64,23 +62,26 @@
                 <p class="empty-message">영상을 불러오는 중입니다...</p>
             {:else}
                 {#each videos as video (video.id)}
-                    <a
-                        class="video-card"
-                        href="https://www.youtube.com/watch?v={video.id}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <div class="thumbnail">
-                            <img src={video.thumbnail} alt={video.title} loading="lazy" />
-                            <div class="play-icon">▶</div>
-                        </div>
+                    <!-- 감싸는 div: reveal의 inline opacity가 카드 hover opacity를 덮지 않게 -->
+                    <div use:reveal={'0px 0px -10% 0px'}>
+                        <a
+                            class="video-card"
+                            href="https://www.youtube.com/watch?v={video.id}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <div class="thumbnail">
+                                <ResponsiveImage src={video.thumbnail} sizes="(max-width: 768px) 100vw, 33vw" alt={video.title} />
+                                <div class="play-icon">▶</div>
+                            </div>
 
-                        <h5 class="video-title">{video.title}</h5>
-                        {#if video.description}
-                            <p class="video-desc">{
-                                video.description.slice(0, 40)}{video.description.length > 40 ? '…' : ''}</p>
-                        {/if}
-                    </a>
+                            <h5 class="video-title">{video.title}</h5>
+                            {#if video.description}
+                                <p class="video-desc">{
+                                    video.description.slice(0, 40)}{video.description.length > 40 ? '…' : ''}</p>
+                            {/if}
+                        </a>
+                    </div>
                 {/each}
             {/if}
         </div>
@@ -90,12 +91,12 @@
 <style lang="scss">
     .contents-section {
         display: grid;
-        grid-template-columns: minmax(200px, 1fr) 3fr;
+        grid-template-columns: 320px minmax(0, 1fr); /* 설명 폭 고정 */
         gap: 3rem;
         padding: 4rem 2rem 4rem 0;
 
         @media (--desktop) { gap: 2rem; }
-        @media (--tablet) {
+        @media (max-width: 1024px) {
             grid-template-columns: 1fr;
             padding: 4rem 2rem;
             gap: 1.5rem;
@@ -103,14 +104,7 @@
     }
 
     .description-wrapper {
-        position: sticky;
-        top: 100px;
         align-self: start;
-
-        @media(--tablet) {
-            position: static;
-            top: auto;
-        }
 
         .section-title {
             font-size: 1.8rem;
@@ -122,7 +116,7 @@
         p {
             font-size: 0.9rem;
             line-height: 1.8;
-            color: #555;
+            color: var(--color-on-surface);
             margin-bottom: 1rem;
         }
     }
@@ -155,9 +149,9 @@
         width: 100%;
         aspect-ratio: 16/9;
         overflow: hidden;
-        background: #111;
+        background: var(--color-on-surface);
 
-        img {
+        :global(img) {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -171,7 +165,7 @@
             align-items: center;
             justify-content: center;
             font-size: 2rem;
-            color: white;
+            color: var(--color-on-primary);
             background: rgba(0, 0, 0, 0.3);
             opacity: 0;
             transition: opacity 0.2s;
@@ -186,7 +180,7 @@
             font-size: 1rem;
             font-weight: 400;
             line-height: 1.5;
-            color: #111;
+            color: var(--color-on-surface);
             overflow: hidden;
             text-wrap: none;
         }
@@ -194,12 +188,12 @@
         .video-desc {
             font-size: 0.85rem;
             font-weight: 300;
-            color: #888;
+            color: var(--color-green-700);
             line-height: 1.5;
         }
         
         .empty-message {
-            color: #aaa;
+            color: var(--color-green-600);
             grid-column: 1 / -1;
         }
     }

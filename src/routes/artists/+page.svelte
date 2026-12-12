@@ -1,8 +1,10 @@
 <script>
+    import StatusMessage from '$lib/components/ui/StatusMessage.svelte';
     import { PIANOLIFE_BACKEND_URL } from "$env/static/public";
     import ArtistCard from "@/components/artists/ArtistCard.svelte";
-    import artistImage from "@/assets/images/white.png";
+    import { reveal } from "$lib/actions/reveal.js";
     import NavSection from "@/components/common/NavSection.svelte";
+    import artistBg from "@/assets/images/background/artist_bg.webp";
 
     const API = PIANOLIFE_BACKEND_URL || "http://localhost:8000";
     const PAGE_SIZE = 12;
@@ -45,9 +47,10 @@
 <div>
     <NavSection
         title="Artists"
+        bg
+        bgDim={0.6}
+        bgBottom={artistBg}
         subtitle="오늘의 신예, 내일의 거장"
-        image={artistImage}
-        gradientOverlay='linear-gradient(to bottom, rgba(0, 0, 0, 1.0) 20%, rgba(255, 255, 255, 0.3) 70%)'
     />
 
     <section class="artists-section">
@@ -75,10 +78,11 @@
             {:else if error}
                 <p class="error-message">{error}</p>
             {:else if artists.length === 0}
-                <p class="empty-message">등록된 아티스트가 없습니다.</p>
+                <StatusMessage kind="empty" message="등록된 아티스트가 없습니다." />
             {:else}
                 {#each artists as artist (artist.id)}
-                    <ArtistCard {artist} />
+                    <!-- -10%: 30%면 마지막 줄 카드가 페이지 끝에서 선을 못 넘어 안 보일 수 있음 -->
+                    <div use:reveal={'0px 0px -10% 0px'}><ArtistCard {artist} /></div>
                 {/each}
             {/if}
         </div>
@@ -88,14 +92,14 @@
 <style lang="scss">
     .artists-section {
         display: grid;
-        grid-template-columns: minmax(200px, 1fr) 3fr;
+        grid-template-columns: 320px minmax(0, 1fr); /* 설명 폭 고정 */
         gap: 3rem;
         padding: 4rem 2rem 4rem 0;
 
         @media(--desktop) {
             gap: 2rem;
         }
-        @media(--tablet) {
+        @media(max-width: 1024px) {
             grid-template-columns: 1fr;
             padding: 4rem 2rem;
             gap: 1.5rem;
@@ -106,8 +110,7 @@
     }
 
     .description-wrapper {
-        position: sticky;
-        top: 100px;
+        align-self: start;
 
         h2 {
             font-size: 1.8rem;
@@ -131,23 +134,18 @@
 
     .card-skeleton {
         aspect-ratio: 3 / 4;
-        background: linear-gradient(to bottom, 
-            rgba(0, 0, 0, 0.0) 50%,
-            rgba(0, 0, 0, 0.3) 70%,
-            rgba(0, 0, 0, 0.8) 100%
-        );
-        background-size: 200% 100%;
-        animation: shimmer 1.4s infinite;
+        background: var(--color-green-100);
+        border: 1px solid var(--color-border);
+        animation: pulse 1.4s infinite;
     }
 
-    @keyframes shimmer {
-        0%   { background-position: 200% 0; }
-        100% { background-position: -200% 0; }
+    @keyframes pulse {
+        50% { opacity: 0.5; }
     }
 
     .error-message,
     .empty-message {
-        color: rgba(255, 255, 255, 0.5);
+        color: var(--color-green-700);
         font-size: 0.9rem;
         grid-column: 1 / -1;
     }
