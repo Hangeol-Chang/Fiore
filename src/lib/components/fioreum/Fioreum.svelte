@@ -1,4 +1,5 @@
 <script>
+    import ResponsiveImage from '$lib/components/ui/ResponsiveImage.svelte';
     import { onMount } from 'svelte';
     import fioreum_wallpaper from '$lib/assets/images/fioreum/fioreum_wallpaper.webp';
     import FlowerLine from '@/components/fioreum/Flower.svelte';
@@ -18,34 +19,51 @@
         return -c / 2 * (t * (t - 2) - 1) + b;
     }
 
-    function smoothScrollTo(target, duration) {
+    let rafId = 0;
+    let cancelled = false;
+
+    // 목표 위치는 매 프레임 다시 계산 (이미지 로딩으로 레이아웃이 바뀌어도 어긋나지 않게)
+    function smoothScrollTo(getTarget, duration) {
         const start = window.scrollY;
-        const change = target - start;
         const startTime = performance.now();
 
         function animateScroll(currentTime) {
-            const timeElapsed = currentTime - startTime;
-            if (timeElapsed < duration) {
-                const progress = easeInOutQuad(timeElapsed, start, change, duration);
-                window.scrollTo(0, progress);
-                requestAnimationFrame(animateScroll);
+            if (cancelled) return;
+            const target = getTarget();
+            const elapsed = currentTime - startTime;
+            if (elapsed < duration) {
+                window.scrollTo(0, easeInOutQuad(elapsed, start, target - start, duration));
+                rafId = requestAnimationFrame(animateScroll);
             } else {
                 window.scrollTo(0, target);
                 isAutoScrolling = false;
             }
         }
-        requestAnimationFrame(animateScroll);
+        rafId = requestAnimationFrame(animateScroll);
+    }
+
+    function waitForImages(root, timeout) {
+        const imgs = [...root.querySelectorAll('img')].filter((i) => !i.complete);
+        return Promise.race([
+            Promise.all(imgs.map((i) => new Promise((r) => {
+                i.addEventListener('load', r, { once: true });
+                i.addEventListener('error', r, { once: true });
+            }))),
+            new Promise((r) => setTimeout(r, timeout))
+        ]);
     }
 
     onMount(() => {
-        // Auto scroll
-        setTimeout(() => {
+        // SvelteKit의 네비게이션 후 scroll reset과 이미지 레이아웃이 끝난 뒤에 시작
+        (async () => {
+            const hero = document.querySelector('.hero-container');
+            if (hero) await waitForImages(hero, 1500);
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+            if (cancelled) return;
             const flower = document.querySelector('.flower');
-            if (flower) {
-                const target = flower.getBoundingClientRect().top + window.scrollY;
-                smoothScrollTo(target, 2000);
-            }
-        }, 100);
+            if (!flower) { isAutoScrolling = false; return; }
+            smoothScrollTo(() => flower.getBoundingClientRect().top + window.scrollY, 2000);
+        })();
 
         if (canvas) {
             const ctx = canvas.getContext('2d');
@@ -75,6 +93,8 @@
             observer.observe(mapSectionRef);
         }
         return () => {
+            cancelled = true;
+            cancelAnimationFrame(rafId);
             if (mapSectionRef) observer.unobserve(mapSectionRef);
         };
     });
@@ -100,22 +120,14 @@
         <div class="scroll-blocker"></div>
     {/if}
     <div class="hero-container">
-        <img src={fioreum_wallpaper} alt="Fioreum Wallpaper" class="hero-image"/>
+        <ResponsiveImage src={fioreum_wallpaper} sizes="100vw" alt="Fioreum Wallpaper" class="hero-image" />
         <div class="hero-overlay"></div>
         <h1 class="hero-title">FIOREUM</h1>
     </div>
 
     <div class="line-container">
         <svg class="line" width="100px" height="1200px">
-            <defs>
-                <linearGradient id="gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1200">
-                    <stop offset="0%"   stop-color="#FFF"/>
-                    <stop offset="20%" stop-color="#000" />
-                    <stop offset="80%" stop-color="#000" />
-                    <stop offset="95%" stop-color="#EEE"/>
-                </linearGradient>
-            </defs>
-            <path d="M50 0 L50 1200" stroke="url(#gradient)" stroke-width="2" fill="none"/>
+            <path d="M50 0 L50 1200" style="stroke: var(--color-green-700)" stroke-width="2" fill="none"/>
         </svg>
         <div class="flower">
             <div class="flower-inner">
@@ -171,7 +183,7 @@
 
     .address-text {
         font-size: 0.95rem;
-        color: #555;
+        color: var(--color-on-surface);
         letter-spacing: 0.02em;
     }
 
@@ -189,7 +201,7 @@
 
         &:hover {
             background: #03c75a;
-            color: #fff;
+            color: var(--color-on-primary);
         }
     }
 
@@ -200,7 +212,7 @@
         overflow: hidden;
     }
     
-    .hero-image {
+    :global(.hero-image) {
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -213,11 +225,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background: linear-gradient(to bottom, 
-            rgba(0, 0, 0, 0.5) 50%, 
-            rgba(0, 0, 0, 0.8) 90%,
-            rgba(0, 0, 0, 1) 95%
-        );
+        background: rgba(0, 0, 0, 0.5);
     }
 
     .hero-title {
@@ -225,7 +233,7 @@
         top: 30%;
         left: 50%;
         transform: translateX(-50%);
-        color: white;
+        color: var(--color-on-primary);
         text-align: center;
         margin: auto;
         

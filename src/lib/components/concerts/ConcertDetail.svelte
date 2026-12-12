@@ -2,6 +2,7 @@
     import { Calendar, Clock, DollarSign, MapPin, Watch } from "lucide-svelte";
     import HeroSection from "../common/HeroSection.svelte";
     import ArtistCard from "../artists/ArtistCard.svelte";
+    import ResponsiveImage from '$lib/components/ui/ResponsiveImage.svelte';
 
     let { concert } = $props();
     let activeTab = $state('info');
@@ -97,16 +98,17 @@
 
 <div class="concert-detail-page">
     <HeroSection 
-        image={concert.poster_url}
+        image={concert.banner_large_url || concert.banner_mid_url || concert.poster_large_url || concert.poster_mid_url}
         maxHeight="700px"
+        aspectRatio="16/9"
     />
     
     <section class="main-content-section">
         <div class="main-poster">
             {#if concert.poster_url}
-                <img class="main-poster-image" src={concert.poster_url} alt={concert.title}
-                    use:inView={{ threshold: 1.0 }}
-                />
+                <div class="main-poster-image" use:inView={{ threshold: 1.0 }}>
+                    <ResponsiveImage src={concert.poster_url} thumb={concert.poster_thumb_url} mid={concert.poster_mid_url} large={concert.poster_large_url} width={concert.poster_width} height={concert.poster_height} sizes="(max-width: 768px) 360px, 400px" alt={concert.title} />
+                </div>
             {:else}
                 <div class="poster-placeholder"></div>
             {/if}
@@ -260,7 +262,12 @@
 
             .main-poster-image {
                 width: 100%;
-                height: auto;
+
+                :global(img) {
+                    display: block;
+                    width: 100%;
+                    height: auto;
+                }
 
                 opacity: 0;
                 transform: translateY(16px);
@@ -292,7 +299,7 @@
     }
     .underbar {
         padding-bottom: 0.5rem;
-        border-bottom: 0.5px solid #eee;
+        border-bottom: 0.5px solid var(--color-green-200);
         margin-bottom: 1rem;
     }
 
@@ -301,7 +308,7 @@
         display: flex;
         align-items: center;
         gap: 0.3rem;
-        color: #999;
+        color: var(--color-green-700);
 
         .label {
             font-size: 0.85rem;
@@ -334,7 +341,7 @@
         padding: 0 0 2rem;
         font-size: 0.75rem;
         font-weight: 300;
-        color: #ccc;
+        color: var(--color-green-600);
 
         @media(--tablet) {
             grid-column: 1 / -1;
@@ -355,12 +362,12 @@
 
             .value {
                 font-weight: 300;
-                color: #333;
+                color: var(--color-on-surface);
 
                 &--link {
                     text-decoration: none;
                     transition: color 0.15s;
-                    &:hover { color: #1a73e8; }
+                    &:hover { color: var(--color-green-500); }
                 }
             }
         }
@@ -377,13 +384,13 @@
             text-decoration: none;
             text-align: center;
             background-color: transparent;
-            color: black;
+            color: var(--color-on-surface);
             padding: 0.6rem 2rem;
             font-size: 1rem;
             border: none;
             cursor: pointer;
             transition: opacity 0.2s;
-            border: 1px solid #333;
+            border: 1px solid var(--color-border);
 
             &:disabled {
                 opacity: 0.35;
@@ -431,7 +438,7 @@
             .section-label {
                 font-size: 1rem;
                 font-weight: 600;
-                color: #111;
+                color: var(--color-on-surface);
                 letter-spacing: 0.02em;
             }
         }
@@ -450,12 +457,12 @@
             font-size: 1.0rem;
             line-height: 1.5;
             font-weight: 300;
-            color: #555;
+            color: var(--color-on-surface);
             margin: 0;
 
             .piece-composer {
                 font-weight: 400;
-                color: #333;
+                color: var(--color-on-surface);
                 margin-left: 2rem;
 
                 @media(--tablet) {
@@ -472,7 +479,7 @@
 
             .piece-performer {
                 font-size: 0.82rem;
-                color: #999;
+                color: var(--color-green-700);
                 &::before {
                     content: '— ';
                 }
@@ -490,7 +497,7 @@
         font-size: 0.85rem;
         line-height: 1.7;
         font-weight: 300;
-        color: #888;
+        color: var(--color-green-700);
         white-space: pre-line;
         margin: 0;
     }
@@ -499,7 +506,7 @@
         text-align: center;
         font-size: 0.78rem;
         letter-spacing: 0.2em;
-        color: #bbb;
+        color: var(--color-green-600);
         text-transform: uppercase;
         margin: 1.5rem 0 0.5rem 1rem;
     }

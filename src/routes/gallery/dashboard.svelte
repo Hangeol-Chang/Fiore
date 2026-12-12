@@ -1,6 +1,7 @@
 <script>
     import { onMount, onDestroy } from 'svelte';
     import { PIANOLIFE_BACKEND_URL } from '$env/static/public';
+    import ResponsiveImage from '$lib/components/ui/ResponsiveImage.svelte';
 
     const API = PIANOLIFE_BACKEND_URL || 'http://localhost:8000';
     const PAGE_SIZE = 3;   // 한 페이지에 보여줄 이미지 수
@@ -105,7 +106,7 @@
                                     class="gallery-item {idx === 0 ? 'large' : ''}"
                                     aria-label={img.title || '갤러리 이미지'}
                                 >
-                                    <img src={img.image_url} alt={img.title || ''} loading="lazy" />
+                                    <ResponsiveImage src={img.image_url} thumb={img.thumb_url} mid={img.mid_url} large={img.large_url} width={img.width} height={img.height} sizes={idx === 0 ? '(max-width: 768px) 100vw, 800px' : '(max-width: 768px) 100vw, 400px'} alt={img.title || ''} />
                                     {#if img.title}
                                         <span class="img-title">{img.title}</span>
                                     {/if}
@@ -161,7 +162,7 @@
         font-size: 0.9rem;
         font-weight: 300;
         text-align: center;
-        color: #666;
+        color: var(--color-green-700);
         margin-bottom: 3rem;
     }
 
@@ -198,15 +199,15 @@
         display: block;
         position: relative;
         overflow: hidden;
-        background-color: #e8e8e8;
+        background-color: var(--color-green-100);
         min-height: 200px;
         text-decoration: none;
         cursor: pointer;
 
-        &:hover img { transform: scale(1.04); }
+        &:hover :global(img) { transform: scale(1.04); }
         &:hover .img-title { opacity: 1; }
 
-        img {
+        :global(img) {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -220,8 +221,8 @@
             left: 0;
             width: 100%;
             padding: 0.6rem 0.8rem;
-            background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
-            color: #fff;
+            background: rgba(0, 0, 0, 0.55);
+            color: var(--color-on-primary);
             font-size: 0.8rem;
             font-weight: 300;
             opacity: 0;
@@ -238,16 +239,14 @@
         }
 
         &.skeleton {
-            background: linear-gradient(90deg, #e8e8e8 25%, #f0f0f0 50%, #e8e8e8 75%);
-            background-size: 200% 100%;
+            background: var(--color-green-100);
             animation: shimmer 1.4s infinite;
             cursor: default;
         }
     }
 
     @keyframes shimmer {
-        0%   { background-position: 200% 0; }
-        100% { background-position: -200% 0; }
+        50% { opacity: 0.5; }
     }
 
     /* ── 네비게이션 ── */
@@ -261,7 +260,7 @@
         line-height: 1;
         padding: 0.3rem 0.7rem;
         cursor: pointer;
-        color: #333;
+        color: var(--color-on-surface);
         transition: background 0.2s;
         z-index: 4;
 
@@ -290,7 +289,7 @@
             transition: background 0.3s, transform 0.2s;
 
             &.active {
-                background: #333;
+                background: var(--color-green-800);
                 transform: scale(1.25);
             }
         }
@@ -304,7 +303,7 @@
         a {
             font-size: 0.85rem;
             font-weight: 300;
-            color: #333;
+            color: var(--color-on-surface);
             text-decoration: none;
             transition: opacity 0.2s;
             &:hover { opacity: 0.7; }
