@@ -99,7 +99,7 @@
                         <li>시리즈 공연 별 후원 모집</li>
                         <li>공연 시 공연 시작 전 상영 영상에 광고 영상 (1–3분) 삽입되어 상영</li>
                     </ul>
-                    <figure>
+                    <figure class="screen">
                         <ResponsiveImage src={adScreen} width={640} height={800} sizes="320px" alt="스탠드 화면 예시: 1920 X 1080 p (FHD) 광고 영상 1-3분" class="mock" />
                         <figcaption>외부 공연 진행 시 스크린 상영을 통해 상영 진행<br />광고 후원 시 프로그램북 후원 List 자동 기재</figcaption>
                     </figure>
@@ -314,6 +314,11 @@
         /* the leaflet's white poster panel would otherwise blend into the page */
         border: 1px solid var(--color-green-200);
         border-radius: var(--radius);
+    }
+
+    /* the dark screen mock needs no outline */
+    .screen :global(.mock) {
+        border: 0;
     }
 
     .books {
