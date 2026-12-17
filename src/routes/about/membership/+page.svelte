@@ -99,7 +99,7 @@
                         <li>시리즈 공연 별 후원 모집</li>
                         <li>공연 시 공연 시작 전 상영 영상에 광고 영상 (1–3분) 삽입되어 상영</li>
                     </ul>
-                    <figure class="beside">
+                    <figure>
                         <ResponsiveImage src={adScreen} width={640} height={800} sizes="320px" alt="스탠드 화면 예시: 1920 X 1080 p (FHD) 광고 영상 1-3분" class="mock" />
                         <figcaption>외부 공연 진행 시 스크린 상영을 통해 상영 진행<br />광고 후원 시 프로그램북 후원 List 자동 기재</figcaption>
                     </figure>
@@ -305,24 +305,6 @@
     figcaption {
         margin-top: var(--space-2);
         text-align: center;
-    }
-
-    /* caption next to the image; wraps below it when the screen is too narrow */
-    .beside {
-        flex-flow: row wrap;
-        /* the caption's last line sits on the image's bottom edge */
-        align-items: last baseline;
-        justify-content: center;
-        gap: var(--space-2) var(--space-5);
-
-        figcaption {
-            margin-top: 0;
-            text-align: left;
-        }
-
-        :global(.mock) {
-            border: 0;
-        }
     }
 
     figure :global(.mock) {
