@@ -51,21 +51,95 @@
 	let current = $state(0);
 	let near = $state(false);
 
+	// 스크롤 한 번(휠을 굴렸다 멈춤, 스와이프 한 번)에 글자 하나씩 넘긴다
+	let locked = false;
+	let startedAt = 0;
+	let timer;
+	let touchY = null;
+	let swiped = false;
+
+	// 입력이 끊기고 이동 애니메이션이 끝나야 다음 입력을 받는다
+	function hold() {
+		clearTimeout(timer);
+		timer = setTimeout(() => (locked = false), Math.max(200, 700 - (performance.now() - startedAt)));
+	}
+
+	function go(top) {
+		locked = true;
+		startedAt = performance.now();
+		scrollTo({ top, behavior: 'smooth' });
+		hold();
+	}
+
+	// delta만큼 스크롤할 때 멈춰 설 위치. 평소대로 스크롤해도 되면 null
+	function stepTarget(delta) {
+		const r = stage.getBoundingClientRect();
+		const top = r.top + scrollY - HEADER;
+		const range = r.height - (innerHeight - HEADER);
+		const last = values.length - 1;
+		if (scrollY < top - 1) return delta > 0 && scrollY + delta >= top ? top : null;
+		if (scrollY > top + range + 1)
+			return delta < 0 && scrollY + delta <= top + range ? top + range : null;
+		const i = ((scrollY - top) / range) * last;
+		const next = delta > 0 ? Math.floor(i + 0.05) + 1 : Math.ceil(i - 0.05) - 1;
+		return next < 0 || next > last ? null : top + (range * next) / last;
+	}
+
+	function onwheel(e) {
+		const delta = e.deltaY * (e.deltaMode === 1 ? 40 : 1);
+		if (!delta || e.ctrlKey) return;
+		if (locked) {
+			e.preventDefault();
+			hold();
+			return;
+		}
+		const top = stepTarget(delta);
+		if (top === null) return;
+		e.preventDefault();
+		go(top);
+	}
+
+	function ontouchstart(e) {
+		touchY = e.touches.length === 1 ? e.touches[0].clientY : null;
+		swiped = false;
+	}
+
+	// shortcut: 섹션 밖에서 시작한 빠른 스와이프의 관성은 못 막아 글자를 건너뛸 수 있다
+	function ontouchmove(e) {
+		if (touchY === null || e.touches.length !== 1) return;
+		const delta = touchY - e.touches[0].clientY;
+		const top = swiped || !delta ? null : stepTarget(delta);
+		if (!swiped && !locked && top === null) return;
+		if (e.cancelable) e.preventDefault();
+		if (!swiped && !locked && Math.abs(delta) > 30) {
+			swiped = true;
+			go(top);
+		}
+	}
+
 	function update() {
 		if (!motion) return;
 		const r = stage.getBoundingClientRect();
 		const n = values.length;
-		const q = Math.min(1, Math.max(0, (HEADER - r.top) / (r.height - (innerHeight - HEADER)))) * n;
-		current = Math.min(n - 1, Math.floor(q));
-		progress = Math.min(n - 1, Math.max(0, q - 0.5));
+		const frac = Math.min(1, Math.max(0, (HEADER - r.top) / (r.height - (innerHeight - HEADER))));
+		progress = frac * (n - 1);
+		current = Math.round(progress);
 		near = r.top < innerHeight * 0.5;
 	}
 
 	// JS가 없으면 사진과 글이 차례로 쌓인 상태로 보인다
-	onMount(async () => {
+	onMount(() => {
 		motion = true;
-		await tick();
-		update();
+		tick().then(update);
+
+		// window의 wheel/touchmove는 기본이 passive라 직접 등록해야 막을 수 있다
+		const events = { wheel: onwheel, touchstart: ontouchstart, touchmove: ontouchmove };
+		for (const [name, handler] of Object.entries(events))
+			addEventListener(name, handler, { passive: false });
+		return () => {
+			clearTimeout(timer);
+			for (const [name, handler] of Object.entries(events)) removeEventListener(name, handler);
+		};
 	});
 </script>
 
@@ -202,7 +276,7 @@
 
 	/* 화면을 고정하고 스크롤에 따라 단계가 바뀐다 */
 	.motion {
-		height: 600vh;
+		height: 300vh;
 
 		.pin {
 			position: sticky;
