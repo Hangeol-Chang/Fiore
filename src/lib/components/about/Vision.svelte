@@ -3,7 +3,7 @@
     import { onMount } from 'svelte';
     import { fly, fade } from 'svelte/transition';
     import { ChevronLeft, ChevronRight, Users, Heart, TrendingUp, Sparkles, Theater } from 'lucide-svelte';
-    import aboutImage from '$lib/assets/images/about/about_1.webp';
+    import { photo } from './photos.js';
     import aboutImage2 from '$lib/assets/images/about/about_2.webp';
     import aboutImage3 from '$lib/assets/images/about/about_wallpaper.webp';
     import aboutImage4 from '$lib/assets/images/about/membership_wallpaper.webp';
@@ -50,7 +50,7 @@
                 }
             });
         }, { 
-            threshold: 0.7
+            threshold: 0.2 // 섹션이 화면보다 크면 0.7에는 닿지 못한다
         });
 
         if (sectionRef) {
@@ -67,7 +67,8 @@
     <div bind:this={sectionRef} class="section-content-wrapper">
         <div class="image-area {isVisible ? 'animate' : ''}">
             <div class="vision-img" in:fade={{ duration: 1000 }} out:fade={{ duration: 1000 }}>
-                <ResponsiveImage src={aboutImage} sizes="(max-width: 768px) 100vw, 50vw" alt="Vision" />
+                <!-- 가로 사진을 세로 칸에 잘라 넣으므로 칸 폭보다 큰 원본이 필요하다 -->
+                <ResponsiveImage {...photo('play-2')} sizes="(max-width: 450px) 600px, 1600px" alt="피아노를 연주하는 고정우 대표" />
             </div>
         </div>
         
@@ -155,6 +156,7 @@
             height: 100%;
             aspect-ratio: 1 / 5;
             object-fit: cover;
+            object-position: 25% center; /* 연주자가 잘리지 않게 */
             display: block;
             border-top-right-radius: 4px;
             border-bottom-right-radius: 4px;

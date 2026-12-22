@@ -135,7 +135,7 @@
 
     .year {
         font-size: 3.8rem;
-        font-weight: 700;
+        font-weight: 200;
         color: var(--color-green-600);
         line-height: 1;
         letter-spacing: -0.02em;
@@ -157,7 +157,7 @@
     .label {
         display: block;
         font-size: 0.68rem;
-        font-weight: 700;
+        font-weight: 300;
         letter-spacing: 0.18em;
         color: var(--color-on-surface);
         margin-bottom: 0.5rem;

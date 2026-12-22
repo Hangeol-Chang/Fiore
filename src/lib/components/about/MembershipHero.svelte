@@ -4,6 +4,7 @@
     import { MoveRight } from 'lucide-svelte';
 
     export let canClick = true;
+    export let image = { src: membershipWallpaper };
 </script>
 
 <section style="padding:0;">
@@ -24,7 +25,7 @@
             {/if}
         </div>
         
-        <ResponsiveImage src={membershipWallpaper} sizes="100vw" alt="" class="hero-image" />
+        <ResponsiveImage {...image} sizes="100vw" alt="" class="hero-image" />
         <div class="overlay"></div>
     </div>
 </section>
