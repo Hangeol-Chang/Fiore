@@ -67,6 +67,11 @@
                     <h3>배너 관리</h3>
                     <p>메인 페이지 배너 항목/순서 관리</p>
                 </a>
+                <a href="/admin/contents" class="admin-card">
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="m10 9 5 3-5 3z" /></svg>
+                    <h3>Contents 관리</h3>
+                    <p>영상 카테고리/영상 추가·삭제·순서 관리</p>
+                </a>
                 <a href="/admin/rentals" class="admin-card">
                     <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5" /><path d="M5 10v10.5h14V10" /><line x1="10" y1="20.5" x2="10" y2="15" /><line x1="14" y1="20.5" x2="14" y2="15" /></svg>
                     <h3>대관 관리</h3>
