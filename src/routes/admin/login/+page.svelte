@@ -1,7 +1,6 @@
 <script>
   import { signIn } from "@auth/sveltekit/client";
   import Button from '$lib/components/ui/Button.svelte';
-  import StatusMessage from '$lib/components/ui/StatusMessage.svelte';
 </script>
 
 <svelte:head>
@@ -12,7 +11,6 @@
   <div class="login-box">
     <h1>Admin Login</h1>
     <p>관리자 페이지에 접근하려면 Google 계정으로 로그인하세요.</p>
-    <StatusMessage kind="warning" message="허용된 이메일만 접근할 수 있습니다. 허용되지 않은 계정이면 다른 계정으로 로그인해 주세요." />
     
     <Button class="google-btn" onclick={() => signIn("google", { callbackUrl: "/admin" })}>
       <svg viewBox="0 0 24 24" width="20" height="20">
