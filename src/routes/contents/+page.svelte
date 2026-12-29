@@ -61,6 +61,7 @@
                                     alt={video.title ?? ''}
                                 />
                                 <LogoAreaWave bind:this={waves[video.id]} />
+                                <div class="play-icon" aria-hidden="true">▶</div>
                             </div>
                             {#if video.title}
                                 <h5 class="video-title">{video.title}</h5>
@@ -138,7 +139,32 @@
             object-fit: cover;
             display: block;
         }
+
+        // 전체를 덮는 어두운 오버레이 대신 가운데 작은 원: 파형을 가리지 않는다
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 3.5rem;
+            height: 3.5rem;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            padding-left: 0.2rem; /* ▶ 글리프의 시각적 중심 보정 */
+            color: var(--color-on-primary);
+            background: rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+
+        &:hover .play-icon { opacity: 1; }
     }
+
+    .video-card:focus-visible .play-icon { opacity: 1; }
 
     .empty-message {
         color: var(--color-green-600);
