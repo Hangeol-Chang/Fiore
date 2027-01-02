@@ -1,6 +1,7 @@
 <script>
     import ResponsiveImage from '$lib/components/ui/ResponsiveImage.svelte';
     import NavSection from "@/components/common/NavSection.svelte";
+    import LogoDivider from "$lib/components/ui/LogoDivider.svelte";
     import LogoAreaWave from "$lib/components/logo/LogoAreaWave.svelte";
     import { reveal } from "$lib/actions/reveal.js";
 
@@ -33,7 +34,8 @@
     <NavSection title="Contents" bg />
 
     <div class="contents-section">
-        {#each categories as category (category.id)}
+        {#each categories as category, i (category.id)}
+            {#if i > 0}<LogoDivider />{/if}
             <section class="category">
                 <h2 class="section-title">{category.name}</h2>
 
@@ -83,9 +85,15 @@
     .contents-section {
         display: flex;
         flex-direction: column;
-        gap: 4rem;
-        padding: 4rem 2rem;
+        gap: 3rem;
+        padding: 8rem 2rem;
     }
+
+    /* 전역 section의 상하 여백을 없앤다 */
+    .category { padding-block: 0; }
+
+    /* 간격은 flex gap이 정한다 */
+    .contents-section > :global(.divider) { margin-top: 0; }
 
     .section-title {
         font-size: 1.8rem;
