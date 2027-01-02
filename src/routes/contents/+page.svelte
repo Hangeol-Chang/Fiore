@@ -6,15 +6,18 @@
 
     let { data } = $props();
 
-    // 카드 고정 폭. 한 카테고리는 최대 2줄이고, 넘치면 가로 스크롤
-    const CARD = 260;
+    // 카드 최소 폭. 남는 공간은 카드가 나눠 갖는다. 한 카테고리는 최대 2줄이고, 넘치면 가로 스크롤
+    const MIN_CARD = 240;
     const GAP = 24; // 1.5rem
     let gridWidth = $state(0);
     let waves = $state({}); // 영상 id -> LogoAreaWave (Artists 카드와 같은 호버 효과)
 
+    const fit = $derived(Math.max(1, Math.floor((gridWidth + GAP) / (MIN_CARD + GAP))));
+    // 영상이 적은 카테고리도 같은 폭을 쓴다. 측정 전(SSR)에는 최소 폭
+    const card = $derived(gridWidth ? Math.floor((gridWidth - GAP * (fit - 1)) / fit) : MIN_CARD);
+
     /** 한 줄에 들어가는 카드 수. 2줄에도 안 들어가면 2줄을 유지한 채 열을 늘린다(가로 스크롤). */
     function columns(count) {
-        const fit = Math.max(1, Math.floor((gridWidth + GAP) / (CARD + GAP)));
         return count > fit * 2 ? Math.ceil(count / 2) : Math.min(count, fit);
     }
 
@@ -38,7 +41,7 @@
                 <div
                     class="video-grid"
                     bind:clientWidth={gridWidth}
-                    style:grid-template-columns="repeat({columns(category.videos.length)}, {CARD}px)"
+                    style:grid-template-columns="repeat({columns(category.videos.length)}, {card}px)"
                     use:reveal={'0px 0px -10% 0px'}
                 >
                     {#each category.videos as video (video.id)}
@@ -57,7 +60,7 @@
                             >
                                 <ResponsiveImage
                                     src="https://img.youtube.com/vi/{video.youtube_id}/mqdefault.jpg"
-                                    sizes="260px"
+                                    sizes="{card}px"
                                     alt={video.title ?? ''}
                                 />
                                 <LogoAreaWave bind:this={waves[video.id]} />
